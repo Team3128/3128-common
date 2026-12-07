@@ -14,6 +14,7 @@ import common.utility.Log;
 import common.utility.shuffleboard.NAR_Shuffleboard;
 import common.utility.tester.Tester;
 import common.utility.tester.Tester.SystemsTest;
+import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj.shuffleboard.BuiltInWidgets;
 import edu.wpi.first.wpilibj2.command.PIDSubsystem;
@@ -311,7 +312,19 @@ public abstract class NAR_PIDSubsystem extends SubsystemBase {
         enable();
         controller.setSetpoint((debug != null && debug.getAsBoolean()) ? this.setpoint.getAsDouble() : setpoint);
     }
+  // change target without reseting pid controller (for SOTM)
+    public void updatePIDSetpoint(double setpoint) {
+    if (!controller.isEnabled()) {
+        startPID(setpoint);
+        return;
+    }
 
+    double[] range = controller.getInputRange();
+
+    controller.getController().setSetpoint(
+        MathUtil.clamp(setpoint, range[0], range[1])
+    );
+}
     /**
      * Enables continuous input.
      *
