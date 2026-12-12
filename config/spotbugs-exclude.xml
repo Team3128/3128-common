@@ -19,4 +19,9 @@
     <Match>
         <Package name="common.utility.narwhaldashboard" />
     </Match>
+
+    <Match>
+        <Class name="~.*AutoLogged" />
+        <Bug pattern="CN_IDIOM_NO_SUPER_CALL" />
+    </Match>
 </FindBugsFilter>
